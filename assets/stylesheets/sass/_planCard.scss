@@ -1,0 +1,273 @@
+// _planCard.sass
+
+@use 'colors';
+
+$width: 263px;
+
+$minor-plan-height: 350px;
+$padding-top-bottom: 40px;
+$padding-left-right: 25px;
+$margin-top-bottom: 0px;
+$margin-left-right: 10px;
+
+$border-width: 3px;
+$border-color: rgb(232, 232, 232);
+$border-style: solid;
+$border-radius: 7px;
+
+$name-font-size: 30px;
+$name-font-weight: 700;
+
+$rate-font-size: 16px;
+
+$trial-period-font-size: 14.4px;
+$trial-period-font-weight: 700;
+
+$perks-list-font-size: 17px;
+$perks-list-opacity: 80%;
+
+$action-button-font-size: 18px;
+$action-button-padding: 12px 25px;
+$action-button-margin: 10px 0px 0px 0px;
+$action-button-border-radius: 5px;
+
+.minor-plan {
+    // height: $minor-plan-height;
+    // width: $minor-plan-width;
+    // height: 75%;
+}
+
+.plan-card {
+    // flex-basis: 30%; // for responsivenesss
+    // max-width: 30%;
+
+    position: relative;
+    // width: $width;
+
+    // margin: $margin-top-bottom $margin-left-right;
+
+    color: colors.$primary-font-color;
+    background-color: colors.$primary-color;
+
+    // display: flex;
+    // flex-direction: column;
+    // align-items: center;
+    // justify-content: space-evenly;
+
+    display: grid;
+    grid-template-columns: auto;
+    // justify-content: center;
+    align-content: space-around;
+    text-align: center;
+
+    row-gap: 33px;
+
+    // padding: $padding-top-bottom $padding-left-right;
+    // padding-top: $padding-top-bottom;
+    // padding-bottom: $padding-top-bottom;
+
+    border: $border-width $border-style $border-color;
+    border-radius: $border-radius;
+
+    transition: 0.3s linear;
+
+    .top-section {
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        height: 108px;
+        gap: 8px;
+    }
+
+    .name {
+        font-size: $name-font-size;
+        font-weight: $name-font-weight;
+        color: colors.$primary-heading-color;
+    }
+
+    .rate {
+        font-size: $rate-font-size;
+    }
+
+    .trial-period {
+        justify-self: center;
+        font-size: $trial-period-font-size;
+        font-weight: $trial-period-font-weight;
+        color: colors.$accent-color;
+        background-color: colors.$primary-color;
+        border: 1px solid rgb(228, 228, 228);
+        border-radius: 15px;
+        padding: 5px 20px;
+        z-index: 2;
+
+        max-width: fit-content;
+
+        // position: absolute;
+        // top: 136px;
+    }
+
+    .decorative-divider {
+        position: absolute;
+        width: 80%;
+        border: none;
+        border-bottom: 1px solid #DEDEDE;
+
+        left: 10%;
+        top: 152px;
+        // z-index: 1;
+
+        // background-color: #DEDEDE;
+        
+        // margin-top: 38px;
+    }
+
+    .bottom-section {
+        display: flex;
+        flex-direction: column;
+        justify-content: start;
+        height: 220px;
+        gap: 7px;
+    }
+
+    .perks-list {
+        text-align: left !important;
+        justify-self: left !important;
+        font-size: $perks-list-font-size;
+        // margin: 40px 0px 0px 0px;
+        margin: 0px;
+        width: 268px !important;
+
+        opacity: $perks-list-opacity;
+
+        position: relative;
+
+        // list-style-image: url("./icon.png");
+        list-style-type: none;
+
+        li::before {
+            content: "";
+            display: inline-block;
+            height: 10px;
+            width: 10px;
+            margin-right: 10px;
+            background-color: colors.$accent-color;
+            transform: rotateZ(45deg);
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 83% 100%, 83% 17%, 0% 17%, 0% 0%);
+        }
+
+        // li::before {
+        //     content: "";
+        //     display: inline-block;
+        //     height: 13px;
+        //     width: 13px;
+        //     background-image: url("./icon2.png");
+        //     background-size: contain;
+        //     background-repeat: no-repeat;
+        //     position: absolute;
+        //     left: 20px;
+        // }
+
+        // li::before {
+        //     display: inline;
+        //     content: "›";
+        //     color: colors.$accent-color;
+        //     font-size: 40px;
+        //     width: auto;
+        //     margin: 0px 5px 0px 0px;
+        //     padding: 0px;
+        // }
+
+        li {
+            // background-image: url("icon.png") no-repeat 0 0;
+            margin: 0px 0px 20px 0px;
+            transform: translateX(-20px);
+        }
+
+        li strong {
+            font-weight: 700;
+        }
+    }
+
+    .action-button {
+        width: fit-content;
+        align-self: center;
+        font-size: $action-button-font-size;
+        color: colors.$accent-color;
+        background-color: rgba(170, 170, 170, 0.1);
+        padding: $action-button-padding;
+        // margin: $action-button-margin;
+        border-radius: $action-button-border-radius;
+    }
+
+    .action-button:hover {
+        background-color: colors.$accent-color;
+        color: colors.$primary-color;
+        cursor: pointer;
+    }
+}
+
+.plan-card:hover {
+    transform: translateY(-18px);
+}
+
+.highlighted-plan {
+    border-color: colors.$accent-color;
+
+    // height: 90%;
+
+    .name::before {
+        content: "";
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        display: inline-block;
+        width: 64px;
+        height: 64px;
+        background-color: colors.$accent-color;
+        /* Formula to plot the 5 star points precisely */
+        // clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        clip-path: polygon(0% 0%, 0% 100%, 100% 0%, 0% 0%);
+    }
+
+    .name::after {
+        content: "";
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        background-color: colors.$primary-color;
+        /* Formula to plot the 5 star points precisely */
+        clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        // clip-path: polygon(30% 10%, 25% 15%, 15% 15%, 20% 20%, 18% 25%, 30% 23%, 48% 25%, 50% 20%, 45% 15%, 40% 15%, 30% 10%);
+    }
+
+    .rate::before {
+        content: "";
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        background-color: colors.$accent-color;
+        /* Formula to plot the 5 star points precisely */
+        clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        // clip-path: polygon(30% 10%, 25% 15%, 15% 15%, 20% 20%, 18% 25%, 30% 23%, 48% 25%, 50% 20%, 45% 15%, 40% 15%, 30% 10%);
+    }
+
+    .trial-period {
+        top: 132px;
+        left: 80px;
+    }
+
+    .bottom-section {
+        height: 304px;
+    }
+
+    .action-button {
+        background-color: colors.$accent-color;
+        color: colors.$primary-color;
+    }
+}
